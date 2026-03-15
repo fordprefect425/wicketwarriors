@@ -1,0 +1,832 @@
+
+WICKET WARRIORS
+Smash. Survive. Dominate.
+
+
+
+Game Design Document
+Version 1.0  |  March 2026
+Genre: Hybrid-Casual Action Roguelite
+Platform: iOS & Android (Portrait)
+
+CONFIDENTIAL
+
+Table of Contents
+
+1.  Executive Summary & Vision
+2.  The Pitch
+3.  Core Loop & 30-Second Test
+4.  Batting Mode – Deep Dive
+5.  Bowling Mode – Deep Dive
+6.  Heroes & Character System
+7.  Enemy Archetypes (Bowler Villains & Batsman Foes)
+8.  Roguelite Skill System
+9.  Boss Encounters
+10. Progression & Meta Layer
+11. Monetization Strategy
+12. Art Direction & Visual Identity
+13. Audio Design
+14. Mobile UX & Controls
+15. Live Ops & Seasonal Content
+16. Technical Considerations
+17. KPIs & Success Metrics
+
+
+
+1. Executive Summary & Vision
+
+Wicket Warriors is a hybrid-casual mobile game that reimagines cricket as a fast-paced roguelite action experience. Drawing from the proven template established by Archero and Survivor.io, it wraps the world’s second-most-popular sport in an accessible, skill-driven, session-based format designed for the massive cricket-loving audiences of South Asia, the UK, Australia, and beyond.
+The game occupies a white-space intersection: no major mobile title has successfully married cricket with the hybrid-casual roguelite model. Existing cricket games target simulation fans; Wicket Warriors targets everyone else—the hundreds of millions who love cricket but play casual mobile games.
+Vision Pillars
+	•	Cricket Fantasy, Not Simulation: Exaggerated, joyful, impossible shots. A cover drive that creates a shockwave. A yorker that leaves a crater. Cricket distilled to its most exciting moments.
+	•	One Thumb, Infinite Depth: Controls that a non-gamer can learn in 5 seconds, with a skill ceiling that rewards hundreds of hours of mastery.
+	•	The “Just One More Over” Loop: Sessions of 3–5 minutes that feel complete but leave you wanting more. Roguelite skill choices create unique runs every time.
+	•	Collect, Upgrade, Express: A deep hero collection and gear system that gives long-term purpose beyond session play.
+
+Target Audience Snapshot
+Segment
+Profile
+Motivation
+Primary
+Cricket fans, 16–35, South Asia / UK / AU
+Cricket IP + accessible action
+Secondary
+Hybrid-casual players globally
+Archero-style loop, fresh theme
+Tertiary
+Casual mobile gamers, all demographics
+Simple controls, quirky characters
+
+2. The Pitch
+
+“Archero meets cricket. Pick your hero, face waves of quirky bowlers, smash their deliveries back with devastating shots, survive the overs, beat the boss, and build the ultimate cricket legend.”
+Elevator Pitch (30 seconds)
+You’re a batsman standing at the crease. Balls fly at you from every direction—spinners, pacers, trick-shot artists. You drag to position, tap to swing. Each hit damages opponents. Between overs, you pick powerful new skills: Multi-Hit Drive, Helicopter Shockwave, Reverse Sweep Shield. Survive 6 overs, face the boss bowler, win the match. Unlock new heroes, upgrade your bat, and chase higher leagues. 3-minute sessions. One-thumb controls. Infinite replayability.
+Genre DNA
+Influence
+What We Take
+What We Change
+Archero
+Room-based wave combat, roguelite skill picks
+Rooms become overs; arrows become cricket shots
+Survivor.io
+Hordes, AOE damage, satisfying power scaling
+Hordes become multi-ball deliveries
+Vampire Survivors
+Build-a-build per run, hypnotic action
+Time-based survival becomes over-based survival
+Cricket (real)
+Shot types, bowling varieties, match tension
+Stripped to core: bat hits ball, ball hits opponent
+
+3. Core Loop & The 30-Second Test
+
+The 30-Second Loop
+Every 30 seconds, the player experiences this complete cycle:
+Step
+Action
+Player Feels
+1. THREAT
+Ball(s) launched toward the batsman
+Tension, anticipation
+2. POSITION
+Player drags to move into the ball’s path
+Agency, quick thinking
+3. STRIKE
+Tap/hold to swing – timing determines shot quality
+Skill expression, satisfaction
+4. DAMAGE
+Ball rockets back, hits bowler/enemies, VFX explosion
+Power fantasy, dopamine hit
+5. REWARD
+XP orbs drop, over counter ticks, skill choice appears
+Progress, anticipation for next choice
+
+Session Structure (The “Match”)
+A single match lasts approximately 3–5 minutes and follows this arc:
+Phase
+Duration
+What Happens
+Over 1–2
+~60s
+Warm-up: Single bowlers, slow pace, 1 skill pick after each over
+Over 3–4
+~60s
+Escalation: Multiple bowlers, combo deliveries, 1 skill pick each
+Over 5
+~45s
+Pressure: Fast bowlers + spinners together, environmental hazards
+Over 6 (Boss)
+~45s
+Boss bowler: Unique attack patterns, high HP, big reward on defeat
+Post-Match
+~15s
+Rewards screen: Coins, gear drops, XP, league progress
+
+The Meta Loop (Between Sessions)
+Between matches, players engage with the persistent progression layer:
+	•	Upgrade hero stats (Power, Timing, Speed, Endurance)
+	•	Equip and upgrade gear (bats, pads, gloves, accessories)
+	•	Unlock new heroes from the roster
+	•	Progress through league tiers (Gully Cricket → World Cup)
+	•	Complete daily challenges and seasonal events
+
+4. Batting Mode – Deep Dive
+
+Batting mode is the primary gameplay mode and the player’s entry point. It is a top-down (slightly isometric) view of the pitch. The batsman occupies the bottom third of the screen; bowlers and fielders populate the upper two-thirds.
+Controls
+Input
+Action
+Design Rationale
+Drag anywhere
+Move batsman laterally and slightly forward/back
+One-thumb, no occlusion of action
+Tap (in range)
+Execute standard shot
+Low-skill-floor entry point
+Hold + release
+Charge power shot (timing-dependent)
+Skill ceiling; risk/reward
+Swipe direction
+Aim shot direction (unlocked at Over 3)
+Depth for experienced players
+Auto-swing toggle
+Automatic basic hits (accessibility)
+Casual-friendly; reduces frustration
+
+Shot System
+Shots are the batsman’s “weapons.” Each shot has unique properties that affect how the returned ball damages enemies. Players discover shots as roguelite skill picks during the match and can permanently unlock them for their heroes.
+Shot Name
+Type
+Behavior
+Best Against
+Straight Drive
+Piercing
+Ball travels in a straight line through multiple enemies
+Lined-up bowlers
+Cover Drive
+Spread
+Ball splits into 3 arcing projectiles
+Groups of fielders
+Pull Shot
+AOE
+Ball explodes on impact, damages area
+Clustered enemies
+Helicopter Shot
+Chain
+Ball bounces between 3–5 enemies like a pinball
+Scattered foes
+Reverse Sweep
+Shield
+Creates a protective arc that deflects incoming balls
+Multi-ball barrages
+Uppercut Six
+Nuke
+Massive charge-up, ball leaves the screen, rains down on all enemies
+Boss phase transitions
+Scoop Shot
+Trick
+Ball curves unpredictably, ignores shields/armor
+Armored bowlers
+Switch Hit
+Phase
+Batsman mirrors stance, next 3 hits deal double damage
+Timing-based bonus
+
+Damage & Feedback
+Every hit must feel incredible. The damage system uses these feedback layers:
+	•	Screen Shake: Proportional to damage dealt. A six causes a satisfying rumble.
+	•	Hit-Stop: 2–4 frame freeze on critical hits. Makes big shots feel weighty.
+	•	Damage Numbers: Floating numbers with size scaling. Crits get gold treatment.
+	•	Commentary Pop-ups: “SIX!” “BOUNDARY!” “WHAT A SHOT!” styled as cricket commentary text.
+	•	Ball Trail VFX: Color-coded trails based on shot type (fire for power, lightning for chain, etc.)
+
+5. Bowling Mode – Deep Dive
+
+Bowling mode is the secondary gameplay mode, unlocked after the player clears League 2. It inverts the core loop: instead of defending, the player is attacking. The player controls a bowler trying to dismiss waves of increasingly powerful batsmen.
+Controls
+Input
+Action
+Notes
+Drag to aim
+Set bowling line (direction)
+Visible aiming guide
+Pull back + release
+Set bowling speed (slingshot mechanic)
+Longer pull = faster delivery
+Swipe curve
+Add spin/swing to the ball mid-flight
+Unlocked at League 3
+Double-tap
+Activate special delivery (cooldown-based)
+Uses equipped skill
+
+Delivery Types (Bowler “Weapons”)
+Delivery
+Type
+Behavior
+Dismissal Style
+Yorker
+Precision
+Fast, aimed at the base; hard to hit
+Bowled / LBW
+Bouncer
+Intimidation
+Rises sharply; forces batsman to duck or mistime
+Caught behind
+Googly
+Deception
+Appears to spin one way, turns the other
+Stumped / confusion
+Doosra
+Advanced Deception
+Off-spin disguised as leg-spin; late deviation
+Edge catch
+Knuckleball
+Chaos
+No spin, unpredictable movement
+Mishit / sky ball
+Slower Ball
+Timing Disrupt
+Looks fast, arrives slow; batsman swings early
+Bowled through the gate
+Reverse Swing
+Late Movement
+Ball moves opposite direction in final 20%
+Clean bowled
+The Thunderbolt
+Ultimate
+150 kph+ fireball; only usable once per match
+Stumps shattered
+
+Bowling Mode Progression
+In bowling mode, batsmen arrive in waves. Each wave features batsmen with increasing aggression and shot variety. The player must read each batsman’s stance and shot tendencies (shown via subtle visual cues) and choose the right delivery to dismiss them.
+	•	Aggressive Batsmen: Step forward early. Vulnerable to short balls and pace variations.
+	•	Defensive Batsmen: Stay deep in the crease. Need deception (googlies, slower balls) to break through.
+	•	All-Rounders: Can hit your deliveries back at you. You must dodge their counter-hits while bowling.
+
+6. Heroes & Character System
+
+Heroes are the player’s avatars—quirky, larger-than-life cricket characters with distinct playstyles. Each hero has a signature ability, base stats, and a unique personality. Heroes are divided into Batsmen and Bowlers, with a few rare All-Rounders.
+Hero Stat System
+Stat
+Affects (Batting)
+Affects (Bowling)
+Power
+Shot damage, knockback force
+Delivery speed, impact damage
+Timing
+Critical hit chance, perfect-shot window
+Accuracy, deception success rate
+Speed
+Movement speed, dodge distance
+Run-up speed, delivery cooldown
+Endurance
+HP pool, damage resistance
+Stamina (how many deliveries before fatigue)
+Luck
+Drop rate bonus, rare skill appearance
+Wicket chance on near-misses
+
+Launch Hero Roster (10 Heroes)
+BATSMEN
+Hero
+Rarity
+Signature Ability
+Playstyle
+Smasher Singh
+Common
+Helicopter Havoc – Every 5th hit is a helicopter shot that chains to 3 enemies
+Power hitter; slow but devastating
+Flash Fernandez
+Common
+Lightning Feet – Auto-dodges 1 ball per over
+Speed-based; high mobility
+Captain Coolidge
+Rare
+Tactical Timeout – Slows all balls for 3 seconds once per over
+Balanced; beginner-friendly
+The Wall (Wally)
+Rare
+Fortress – Takes 50% less damage for the first 10 seconds of each over
+Tank; survives long but lower damage
+Six-Machine Mira
+Epic
+Rain of Sixes – Every power shot launches 3 balls skyward that rain down as AOE
+Glass cannon; high damage, low HP
+
+BOWLERS
+Hero
+Rarity
+Signature Ability
+Playstyle
+Rocket Raj
+Common
+Thunderarm – Every 3rd delivery is 50% faster
+Pace bowler; raw speed
+Spin Wizard Wen
+Common
+Mystic Turn – Spin deliveries have 2x deception rating
+Spinner; trick specialist
+Yorker Queen Yara
+Rare
+Toe Crusher – Yorkers have 30% chance to instantly dismiss
+Precision; high skill ceiling
+Bouncer Bhai
+Epic
+Chin Music – Bouncers intimidate: next delivery has +100% accuracy
+Intimidation; combos
+
+ALL-ROUNDER
+Hero
+Rarity
+Signature Ability
+Playstyle
+Allround Anika
+Legendary
+Switch Play – Can swap between batting and bowling mid-match (once per match)
+Versatile; adapts to situation
+
+7. Enemy Archetypes
+
+Enemies are the opposing cricketers the player faces during a match. In batting mode, enemies are bowlers; in bowling mode, they are batsmen. Each archetype has distinct visual tells, attack patterns, and weaknesses.
+Bowler Villains (Batting Mode Enemies)
+Villain
+Visual Tell
+Attack Pattern
+Counter Strategy
+Boomerang Bowler
+Ball glows with a curved trail
+Ball curves back if you miss; hits from behind
+Hit on the first pass; don’t let it return
+Juggler Spinner
+Juggles 3 balls before bowling
+Rapid 3-ball sequence with slight delays
+Rhythm-based timing; hit the pattern
+Lazy Lobber
+Yawning animation, slow wind-up
+Extremely slow ball with random wobble
+Patience; wait for it; don’t swing early
+Rocket Arm
+Red aura, fast wind-up
+Super-fast straight delivery; must parry
+Position early; timing is everything
+Trickster Captain
+Winks before bowling
+50% duds (no damage) / 50% explosive balls
+Read the wink pattern; dodge explosives
+Fog Bowler
+Shrouded in mist
+Ball becomes invisible mid-flight
+Watch the release point; trust your timing
+Multi-Baller
+Carries a bag of balls
+Bowls 2–3 balls simultaneously from different angles
+Prioritize; use AOE shots
+Shield Bowler
+Wears a fielding helmet
+Has a shield; must break it with 3 hits before dealing damage
+Sustained fire; piercing shots bypass
+
+Batsman Foes (Bowling Mode Enemies)
+Foe
+Visual Tell
+Behavior
+Counter Delivery
+The Slogger
+Oversized bat, aggressive stance
+Swings at everything; hits go random directions
+Slower balls; let them mistime
+The Blocker
+Compact stance, small movements
+Plays defensively; hard to dismiss
+Googlies and deception
+The Dasher
+Light gear, running shoes
+Attempts quick singles; steals runs
+Yorkers to trap them
+The Counter-Hitter
+Glowing bat
+Hits your deliveries back at you as projectiles
+Dodge and use bouncers
+The Tailender
+Comically small bat
+Low skill but unpredictable; lucky shots
+Any pace delivery works
+
+8. Roguelite Skill System
+
+After each over, the player is presented with a choice of 3 random skills (from a pool weighted by hero, league, and luck stat). Skills last for the duration of the current match only—the roguelite reset. This system is the beating heart of replayability.
+Skill Categories
+Category
+Icon Color
+Description
+Example Skills
+Offensive
+Red
+Increase damage, add projectiles, enhance shots
+Multi-Ball Drive, Fireball Edge, Critical Surge
+Defensive
+Blue
+Reduce damage taken, heal, add shields
+Pad Armor+, Lucky Escape, Boundary Heal
+Utility
+Green
+Speed, cooldowns, special effects
+Quick Feet, Over Extension, XP Magnet
+Combo
+Gold
+Synergize with other skills; appear after Over 3
+Chain Lightning (requires 2 chain skills), Six Storm (requires AOE + power)
+
+Skill Pool – Batting Mode (20 Core Skills)
+Skill
+Tier
+Effect
+Extra Stump
+Common
++1 hit point (can take 1 more ball before out)
+Wide Bat
+Common
+Increase hit detection area by 20%
+Quick Singles
+Common
++15% movement speed
+Boundary Rope
+Common
+Heal 1 HP when an enemy is defeated at the edge
+Power Surge
+Common
++10% damage for the rest of the match
+Double Shot
+Uncommon
+Every hit fires 2 balls back instead of 1
+Spin Shield
+Uncommon
+Auto-deflect 1 spinner ball per over
+Hot Hands
+Uncommon
+Perfect-timing hits deal 2x damage (timing window unchanged)
+XP Magnet
+Uncommon
+XP orbs are attracted from 3x distance
+Over Bonus
+Uncommon
+Gain +5% damage for each over survived (stacking)
+Fireball Edge
+Rare
+Shots set enemies on fire (DOT: 3% HP/sec for 3s)
+Chain Drive
+Rare
+Shots bounce to 2 additional enemies
+Tsunami Pull
+Rare
+Pull shots create a wave that pushes all enemies back
+Maiden Over
+Rare
+If you take 0 damage in an over, next over starts with 2x damage
+Sledgehammer Bat
+Rare
+Charge shots take 50% less time and deal 30% more damage
+Six Storm
+Epic
+Every 10th hit triggers a rain of 6 balls across the screen (AOE)
+Century Surge
+Epic
+At 100 hits, gain +50% all stats for 15 seconds
+Hat-Trick Shield
+Epic
+After 3 consecutive perfect hits, become invulnerable for 2 seconds
+Duckworth-Lewis
+Legendary
+When HP drops below 20%, time slows for 5s and damage doubles
+Spirit of Cricket
+Legendary
+On death, revive once with 50% HP and a 5s damage burst
+
+Skill Synergy System
+Certain skill combinations create powerful synergies, indicated by a glowing golden border when the player has the prerequisites:
+Synergy Name
+Requirements
+Bonus Effect
+Inferno Drive
+Fireball Edge + Chain Drive
+Fire spreads to chained enemies; 3x DOT
+Unstoppable
+Century Surge + Over Bonus
+At 100 hits, gain permanent +25% damage (no timer)
+Fortress Batsman
+Extra Stump + Spin Shield + Boundary Rope
+Start each over with a shield that absorbs 1 hit
+The Finisher
+Duckworth-Lewis + Spirit of Cricket
+Revive triggers a screen-clearing six
+
+9. Boss Encounters
+
+Every match ends with a Boss Over (Over 6). Boss bowlers are unique, named characters with multi-phase attack patterns, voice lines, and dramatic entrances. They are the climactic test of everything the player has built during the run.
+Boss Design Principles
+	•	Every boss has 3 phases, each with escalating complexity
+	•	Each phase introduces a new mechanic the player hasn’t seen in regular overs
+	•	Bosses telegraph their attacks with clear animations (anticipation principle)
+	•	Defeating a boss always drops a guaranteed gear piece or hero shard
+
+Launch Bosses (5 Bosses)
+Boss
+League
+Theme
+Phase 1 → Phase 2 → Phase 3
+The Express
+Gully Cricket
+Raw pace
+P1: Single fast balls → P2: Twin deliveries + ground shockwaves → P3: Rapid-fire 5-ball burst
+Mystic Spinner
+Club League
+Illusion & deception
+P1: Heavy spin → P2: Creates 3 decoy clones that also bowl → P3: Ball turns invisible
+The Sledger
+State Trophy
+Psychological warfare
+P1: Normal bowling + taunts (debuffs) → P2: Screen shakes, UI distortion → P3: Steals one of your skills
+Storm Pacer
+National Cup
+Weather powers
+P1: Rain makes pitch slippery (movement reduced) → P2: Lightning strikes random zones → P3: Tornado pulls you toward danger
+The Don
+World Cup
+Perfection
+P1: Mixes all delivery types flawlessly → P2: Summons 2 elite fielders that catch your shots → P3: Bowls a 12-ball over (double length)
+
+10. Progression & Meta Layer
+
+The meta layer is what transforms Wicket Warriors from a fun 3-minute diversion into a months-long engagement vehicle. Following the hybrid-casual model, the meta is deep enough to drive IAP and retention, but never so complex that it alienates casual players.
+League System (Content Progression)
+League
+Unlock
+Matches to Clear
+New Mechanics Introduced
+1. Gully Cricket
+Tutorial
+5
+Basic batting, 3 enemy types, 1 boss
+2. Club League
+Clear League 1
+8
+Bowling mode unlocked, shot aiming, 3 new enemies
+3. State Trophy
+Clear League 2
+10
+Environmental hazards, combo skills, 3 new enemies
+4. National Cup
+Clear League 3
+12
+All-Rounder hero, advanced synergies, modifiers
+5. World Cup
+Clear League 4
+15
+Prestige difficulty, all mechanics, final boss
+6. Legends (Endless)
+Clear League 5
+Infinite
+Procedurally generated, leaderboard, weekly reset
+
+Gear System
+Gear provides persistent stat boosts across all matches. Each hero has 4 gear slots:
+Slot
+Examples
+Primary Stat
+Rarity Tiers
+Bat
+Willow Classic, Meteor Blade, Golden Edge
+Power
+Common → Uncommon → Rare → Epic → Legendary
+Pads
+Street Pads, Carbon Guard, Thunder Pads
+Endurance
+Same 5-tier system
+Gloves
+Rubber Grip, Spider Silk, Phoenix Catch
+Timing
+Same 5-tier system
+Accessory
+Lucky Cap, Sweatband, Champion’s Medal
+Luck / Speed
+Same 5-tier system
+
+Gear is obtained through match rewards, daily challenges, the seasonal shop, and the gacha system. Duplicate gear is used for upgrades (fuse 3 of the same rarity to upgrade to the next tier).
+
+Hero Progression
+Each hero levels up independently through XP earned in matches played with that hero. Level milestones unlock:
+	•	Levels 1–10: Stat increases (+2% per level to primary stat)
+	•	Level 5: Unlock hero’s second skill slot (can equip a passive from another hero)
+	•	Level 10: Signature ability upgrade (enhanced version of their unique skill)
+	•	Level 15: Cosmetic skin unlock (alternate visual)
+	•	Level 20 (Max): Prestige option – reset to Level 1 with a permanent +5% stat bonus and a prestige border
+
+11. Monetization Strategy
+
+Wicket Warriors follows the Free-to-Play + IAP model with optional rewarded ads. The philosophy: never paywall core gameplay, never sell power directly, always offer a fair free path.
+Revenue Streams
+Stream
+Mechanism
+% of Revenue (Target)
+Battle Pass (Season Pass)
+Monthly pass with free + premium tracks; premium offers skins, gear, currency
+35–40%
+Hero Gacha
+Gacha pulls for hero shards and gear; pity system at 50 pulls
+25–30%
+Growth Fund
+One-time purchase; delivers currency at every league milestone
+10–15%
+Cosmetic Shop
+Rotating shop: skins, bat skins, VFX trails, commentary packs
+10–15%
+Rewarded Ads
+Extra life, double rewards, free gacha pull (5/day cap)
+10–15%
+
+Monetization Ethics
+	•	No pay-to-win: Gear provides % bonuses, not unique mechanics. Skill always matters more.
+	•	Pity system on gacha: Guaranteed rare at 10 pulls, guaranteed epic at 30, guaranteed legendary at 50.
+	•	No energy system: Players can play unlimited matches. Monetization comes from wanting things, not needing to pay to play.
+	•	Transparency: All gacha rates displayed in-game. Compliant with Indian, EU, and platform regulations.
+
+12. Art Direction & Visual Identity
+
+Wicket Warriors uses a bold, vector/flat art style with exaggerated proportions—think Clash Royale meets Archero with cricket flair. Characters have large heads, expressive faces, and dynamic poses. The art must read clearly at small mobile screen sizes.
+Style Pillars
+Pillar
+Description
+Exaggerated Proportions
+Characters are 3–4 heads tall. Big bats, big expressions. Silhouettes are instantly readable.
+Vibrant Palette
+Stadium greens, sunset oranges, and high-contrast highlights. Every element pops.
+Cultural Richness
+Indian street cricket aesthetics (gully cricket grounds, temple backdrops) alongside international stadiums.
+Juicy VFX
+Over-the-top particle effects on every hit. Fire, lightning, shockwaves, confetti on sixes.
+Clean UI
+Minimal HUD during gameplay. HP, over counter, and skill slots only. Everything else is on the meta screen.
+
+Environment Themes
+League
+Environment
+Mood
+Gully Cricket
+Narrow Indian street with makeshift stumps, cheering neighbors
+Warm, nostalgic, playful
+Club League
+Local club ground with basic stands, green outfield
+Competitive but friendly
+State Trophy
+Large stadium with floodlights, night matches
+Dramatic, high-stakes
+National Cup
+Massive stadium, roaring crowd, fireworks
+Epic, national pride
+World Cup
+Futuristic arena with holographic displays
+Grand, otherworldly
+Legends (Endless)
+Abstract, shifting environments
+Surreal, infinite
+
+13. Audio Design
+
+Audio is a massive contributor to the “juice” that makes each session satisfying. The sound design must reflect the cricket theme while delivering the visceral feedback of an action game.
+Element
+Description
+Bat-on-Ball
+The iconic leather-on-willow crack, exaggerated for impact. Varies by shot type.
+Commentary Bites
+Short, punchy lines (“SIX!” “What a shot!” “Gone!”) triggered on big plays. Not constant narration.
+Crowd Ambience
+Dynamic crowd that reacts: cheers on sixes, gasps on near-misses, roars on boss defeats.
+Music
+Upbeat, percussive tracks with Indian and global fusion. Escalates with overs. Boss music is distinct.
+Skill SFX
+Each skill has a unique activation sound. Epic/Legendary skills have longer, more dramatic audio cues.
+UI Sounds
+Satisfying clicks, whooshes, and chimes for menus. Gear equip sounds. Gacha pull drum roll.
+
+14. Mobile UX & Controls
+
+The game is designed for portrait mode, one-thumb play. This is a deliberate constraint that ensures accessibility and allows play on commutes, in queues, and during casual moments.
+UX Principles
+Principle
+Implementation
+One-Thumb Play
+All core actions (move, hit) use a single drag/tap input area in the bottom half of the screen
+No Occlusion
+The player’s thumb is at the bottom; all threats come from the top. Action is never hidden.
+44pt Minimum Touch Targets
+All UI buttons exceed Apple’s minimum. Skill pick cards are large and swipeable.
+Interrupt-Resilient
+Auto-pause on phone call/notification. State saved on background. Resume exactly where you left off.
+Accessibility
+Auto-swing toggle, colorblind mode, screen reader support for menus, adjustable text size.
+Session Respect
+Match length displayed before start. No hidden time sinks. Players always know how long a session will take.
+
+15. Live Ops & Seasonal Content
+
+Live ops are critical for long-term retention and revenue in hybrid-casual games. Wicket Warriors plans a structured content calendar aligned with real-world cricket events.
+Event Type
+Frequency
+Description
+Season Pass
+Monthly
+30-day pass with free + premium reward tracks. Themed around a cricket event or festival.
+Weekend Blitz
+Weekly
+Friday–Sunday event: modified rules (e.g., all sixes, no outs, speed mode). Leaderboard with prizes.
+Boss Rush
+Bi-weekly
+Face all 5 bosses in sequence. No healing between. Endurance test with exclusive rewards.
+Real-World Tie-In
+Quarterly
+During IPL, World Cup, Ashes, etc.: themed heroes, environments, and limited-time content.
+New Hero Drop
+Every 6 weeks
+New hero with a dedicated unlock event and introductory challenges.
+Clan Wars
+Monthly
+Clan-vs-clan competitions. Collaborative damage totals against shared bosses.
+
+16. Technical Considerations
+
+Area
+Decision
+Rationale
+Engine
+Unity (2D with URP)
+Industry standard for hybrid-casual; strong mobile performance
+Target FPS
+60 FPS (throttle to 30 on thermal warning)
+Smooth gameplay; respect battery
+Min Spec
+Android 8.0 / iOS 14, 2 GB RAM
+Capture India’s mid-range device market
+Networking
+Client-authoritative with server validation on rewards
+Low latency for action; prevent reward hacking
+Backend
+PlayFab or Firebase
+Player data, leaderboards, live ops config
+Analytics
+GameAnalytics + custom events
+Funnel tracking, skill pick rates, boss fail rates
+Orientation
+Portrait only
+Consistent UX; simpler development
+Download Size
+Target < 150 MB initial, asset streaming for leagues 3+
+Critical for India market (storage-sensitive)
+
+17. KPIs & Success Metrics
+
+KPI
+Target (Month 1)
+Target (Month 6)
+Benchmark Source
+D1 Retention
+45%+
+45%+
+Archero D1: ~40–45%
+D7 Retention
+20%+
+25%+
+Hybrid-casual avg: 15–20%
+D30 Retention
+8%+
+12%+
+Survivor.io D30: ~10%
+Session Length
+5–7 min
+7–10 min
+Target: 2 matches/session
+Sessions/Day
+2.5+
+3+
+Casual benchmark
+ARPDAU
+$0.05+
+$0.10+
+Hybrid-casual range
+Conversion Rate (IAP)
+2–3%
+4–5%
+F2P industry avg: 2–5%
+CPI (India)
+< $0.30
+< $0.50
+India casual CPI range
+Boss Clear Rate (L1)
+60–70%
+Maintain
+Indicates balanced difficulty
+
+
+End of Game Design Document – Version 1.0
+Wicket Warriors  •  Smash. Survive. Dominate.

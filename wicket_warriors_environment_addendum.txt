@@ -1,0 +1,595 @@
+
+WICKET WARRIORS
+GDD Addendum: Environment Systems & Pitch Physics
+
+
+
+Version 1.1  |  March 2026
+Sections: Environment Design, Ball Physics, Boundary Mechanics, Biome Deep-Dives
+
+CONFIDENTIAL
+
+A. Environment Design Philosophy
+
+In most cricket games, the pitch and ground are passive backdrops—wallpaper behind the action. In Wicket Warriors, the environment is the third player. Every venue has its own personality, its own rules, and its own way of messing with you. The ground isn’t just where you play; it’s what you play against.
+This design follows the biome model seen in the best roguelites: each environment doesn’t just look different, it plays different. A Hades player changes their build when entering Asphodel because fire is everywhere. A Wicket Warriors player should change their skill picks when entering the Monsoon Stadium because the pitch is wet and the ball skids unpredictably.
+Core Principles
+	•	Environment as Mechanic, Not Decoration: Every visual element in a biome should have a gameplay consequence. If there’s rain, it affects ball movement. If there’s a wall, the ball bounces off it. Nothing is cosmetic-only during active gameplay.
+	•	Readable at a Glance: Players must instantly understand what an environment does. Wet pitch = slippery green sheen. Cracked pitch = visible cracks with dust particles. No ambiguity.
+	•	Escalation Through Biomes: Early biomes have 1–2 environmental mechanics. Later biomes stack 3–4 interacting systems, creating emergent complexity.
+	•	Player Agency: Environments should create new decisions, not remove them. A boundary wall that bounces balls back creates an opportunity (combo hits) as much as a threat (reflected damage).
+
+B. The Playing Field – Anatomy
+
+Every match takes place on a playing field composed of these interactive layers:
+Layer
+What It Is
+Gameplay Role
+The Pitch (Center Strip)
+The 22-yard strip where the ball is delivered
+Determines ball behavior: bounce height, speed, spin response
+The Inner Circle
+The area immediately around the pitch (30-yard ring)
+Player movement zone; where the batsman positions and enemies spawn
+The Outfield
+The grassy area between inner circle and boundary
+Projectile travel zone; ball speed changes based on grass condition
+The Boundary
+The edge of the playing field
+CRITICAL: Balls interact with boundaries (bounce, absorb, or pass through)
+The Stands / Periphery
+Crowd area beyond the boundary
+Visual feedback layer; crowd reacts; some bosses use it for attacks
+The Sky / Atmosphere
+Weather, lighting, time of day
+Global modifiers: visibility, ball swing, pitch conditions
+
+Field Dimensions (Gameplay Space)
+The visible play area is a vertical rectangle (portrait orientation) divided into zones:
+Zone
+Screen Position
+Size (% of screen)
+Content
+Bowler Zone
+Top 25%
+~25%
+Enemy bowlers, fielders, boss arena
+Mid-Pitch
+Middle 30%
+~30%
+Ball flight path, fielders, hazard zones
+Batting Zone
+Bottom 30%
+~30%
+Player movement area, crease, safe zones
+HUD Bar
+Bottom 15%
+~15%
+HP, over count, active skills, score
+
+C. Ball Physics & Boundary Interactions
+
+This is the system that answers your central question: Do the balls bounce back from the boundaries? The answer is: it depends on the biome, and it’s one of the game’s most important variables.
+Ball States
+A ball in Wicket Warriors exists in one of these states at any moment:
+State
+Description
+Visual Cue
+Incoming
+Bowled toward the batsman; controlled by enemy AI
+Red/orange trail, bowling arc indicator
+Live (Hit)
+Struck by the batsman; now a projectile dealing damage
+Green/gold trail, speed lines
+Reflected
+Bounced off a boundary or obstacle; heading back toward play area
+Blue pulsing trail, reversed direction
+Dead
+Has exited the field or hit an absorbing boundary
+Fades out with particle burst
+Hazard
+Ball affected by environment (fire, ice, poison, etc.)
+Element-colored trail + status icon
+
+Boundary Types
+The boundary is not one thing—it changes per biome and is the single biggest environmental variable. There are four boundary types:
+
+BOUNDARY TYPE 1: OPEN BOUNDARY (Classic Cricket)
+The ball leaves the field when it crosses the boundary rope. No bounce-back. This is the default for early biomes and serves as the baseline experience.
+Property
+Value
+Ball behavior on contact
+Passes through and despawns
+Gameplay effect
+Hitting a four/six clears the ball from play; pure damage + score
+Strategic implication
+Aim for the boundary to remove threat balls; focus on offense
+Biomes that use it
+Gully Cricket (League 1), Club League (default variant)
+
+BOUNDARY TYPE 2: WALL BOUNDARY (Ricochet Arenas)
+The ball bounces off the boundary and re-enters play. This is the game-changing mechanic that creates the most interesting gameplay.
+Property
+Value
+Ball behavior on contact
+Reflects at incidence angle with 80% retained speed
+Damage on bounce
+Ball retains its damage type; can hit enemies on the rebound
+Bounce limit
+Ball bounces up to 3 times before despawning (prevents infinite loops)
+Double-edged risk
+Enemy balls ALSO bounce back—a missed dodge can loop around and hit you from behind
+Strategic implication
+Position yourself to create ricochet combos; use bounces to hit enemies behind cover
+Biomes that use it
+State Trophy (League 3), Monsoon Stadium, The Cage (special event)
+
+Ricochet Combo System:
+When a hit ball bounces off a wall and damages an enemy on the rebound, it counts as a Ricochet Hit. Ricochet Hits deal 1.5x damage and grant bonus XP. If a ball hits 2+ enemies across multiple bounces, it triggers a Ricochet Chain—each subsequent hit in the chain deals +25% more damage than the last. This creates a skill expression layer: experienced players will angle their shots to set up multi-bounce chains.
+
+BOUNDARY TYPE 3: ABSORBING BOUNDARY (Sponge Fields)
+The boundary absorbs the ball’s energy. Balls that reach the boundary slow down and stop, sitting on the edge as temporary obstacles or pickups.
+Property
+Value
+Ball behavior on contact
+Decelerates to zero over 0.5 seconds; sits at boundary edge
+Sitting ball behavior
+Becomes a collectible: player can walk over it to gain a small HP heal or XP burst
+Timeout
+Sitting balls despawn after 5 seconds if not collected
+Enemy variant
+Enemy balls that reach the boundary become proximity mines (explode if player gets close)
+Strategic implication
+Creates a risk-reward edge zone: go to the boundary for heals but dodge the mines
+Biomes that use it
+Beach Cricket (special event), Foggy Maidans, Club League (night variant)
+
+BOUNDARY TYPE 4: PORTAL BOUNDARY (Warp Fields)
+The boundary has warp points. A ball entering one portal exits from another at a different location on the boundary. This is the most chaotic and advanced boundary type.
+Property
+Value
+Ball behavior on contact
+Enters a colored portal; exits from the matching portal elsewhere on the field
+Speed retention
+100% speed retained; direction changes based on exit portal angle
+Portal count
+2–4 portal pairs active per match; positions randomize each over
+Applies to all balls
+Player’s hit balls AND enemy balls teleport through portals
+Strategic implication
+Learn the portal map; use it to hit enemies behind obstacles; avoid surprise portal attacks
+Biomes that use it
+World Cup (League 5), Legends Endless mode, Time Warp event
+
+Boundary Comparison Matrix
+Feature
+Open
+Wall Bounce
+Absorbing
+Portal
+Player balls exit?
+Yes
+No (bounce)
+No (stick)
+Teleport
+Enemy balls exit?
+Yes
+No (bounce back!)
+No (become mines)
+Teleport
+Damage potential
+Standard
+High (ricochets)
+Low (mines)
+Chaotic (unpredictable)
+Difficulty added
+None (baseline)
+Medium
+Medium
+High
+Player skill expression
+Aim accuracy
+Angle calculation
+Edge positioning
+Portal memory
+First introduced
+League 1
+League 3
+League 2 (event)
+League 5
+
+D. Pitch Conditions System
+
+The pitch strip at the center of the field has its own condition system, independent of the boundary type. Pitch conditions affect how the ball behaves between delivery and reaching the batsman, and how hit balls travel through the mid-pitch zone. In real cricket, pitch conditions change across 5 days of a test match. In Wicket Warriors, they change across 6 overs of a single match.
+Pitch Types
+Pitch Type
+Visual
+Ball Behavior
+Gameplay Effect
+Green Top (Fresh)
+Lush green grass, morning dew drops
+Ball seams and swings; lateral movement after bounce
+Balls curve unpredictably in the mid-zone; harder to position for a clean hit
+Dry & Cracked
+Visible crack lines, dust particles on impact
+Variable bounce: some balls kick up, some stay low
+Forces reactive play; can’t rely on consistent timing; watch the crack positions
+Flat Track (Road)
+Smooth, light brown, no visible features
+True bounce, no deviation; balls come at exactly the speed/angle shown
+Predictable but fast; a pure skill check on reflexes, not reading
+Dusty Turner
+Sandy brown, dust clouds on bounce
+Extreme spin: balls deviate up to 45° after bouncing
+Spinners are deadly; pace bowlers are weakened; favors spin-counter skills
+Wet / Damp
+Dark green with puddle patches
+Ball skids through low; reduced bounce height
+Low shots harder to read; pull shots lose effectiveness; drives gain power
+Deteriorating
+Starts as Green Top, transitions to Cracked by Over 4
+Behavior shifts mid-match as cracks appear progressively
+Dynamic adaptation required; early skills may become less useful later
+
+Pitch Condition Progression
+Pitch conditions aren’t static. Within a single match, the pitch evolves:
+Over
+Typical Progression
+Player Impact
+Over 1–2
+Pitch is at its “freshest”—full expression of type (e.g., max swing on green top)
+Learn the pitch behavior early; adjust skill picks accordingly
+Over 3–4
+Pitch begins to wear: cracks widen, damp patches dry, dust increases
+Mid-match pivot; the pitch is now less predictable than it started
+Over 5–6
+Pitch is at max deterioration; combined effects of wear
+Boss fight happens on a worn pitch—adds environmental pressure on top of boss mechanics
+
+This creates a micro-narrative within each match: the pitch tells a story of wear, and the player’s skill choices in Over 1 should factor in what the pitch will become by Over 6. Picking all spin-counter skills early is great if the pitch is a Dusty Turner, but if it deteriorates into a Cracked pitch by Over 5, those picks lose value. This emergent tension between roguelite skill picks and evolving environment is core to the design.
+
+E. Outfield & Movement Zone Mechanics
+
+The outfield (the area between the inner circle and boundary) is where hit balls travel to damage enemies. But it’s also where the player moves to dodge incoming balls. Outfield conditions affect both.
+Outfield Condition
+Visual
+Effect on Player Movement
+Effect on Hit Balls
+Standard Grass
+Even green turf
+Normal speed
+Normal speed and damage
+Wet Outfield
+Darker patches, water reflections
+Slightly slower (-10% speed)
+Balls accelerate (skid): +20% speed, +10% damage
+Long Grass
+Tall, swaying grass with visible blades
+Normal speed (paths cut through)
+Balls decelerate: -30% speed, but gain AOE (ball drags through grass creating a wider damage trail)
+Sandy Patches
+Tan-colored irregular zones on the field
+Faster in sand (+15% speed, less friction)
+Balls slow dramatically in sand (-50% speed); acts as a natural trap zone
+Frost / Ice
+White-blue sheen, visible ice crystals
+Slippery: player slides when changing direction (momentum)
+Balls gain no friction; maintain speed across entire field; ricochet more violently off walls
+Muddy Pitch
+Brown splotches, visible footprints
+Slow zones: -25% speed in mud patches
+Balls stick in mud: creates temporary obstacles that block enemy paths
+
+Hazard Zones
+Some biomes place persistent hazard zones on the outfield that both the player and balls must navigate:
+Hazard
+Biome
+Effect
+Duration
+Pitch Cracks (Danger Zones)
+State Trophy +
+Red glowing zones that deal DOT if player stands in them
+Appear Over 3+; expand each over
+Puddles
+Monsoon Stadium
+Balls entering a puddle create a splash that damages nearby enemies/player
+Entire match; positions shift each over
+Scorched Earth
+Desert Ground
+After a six lands, the impact zone burns for 5s; damages anything in it
+5 second duration per impact
+Shadow Patches
+Night Match
+Player is invisible to enemies while in shadow; but so are enemy balls
+Shadow positions change when floodlights shift (every 30s)
+Crowd Throw-ins
+Gully Cricket
+Spectators occasionally throw objects (shoes, bottles) onto the field as minor obstacles
+Random; 1–2 per over; comedic, low damage
+
+F. Weather & Atmosphere System
+
+Weather is the global environmental modifier. It affects the entire field simultaneously and is tied to biome but can also be a random event modifier in the Legends (Endless) mode. Weather is announced at the start of each match ("Weather Report" screen) so the player can factor it into hero/gear choices.
+Weather
+Visual Effect
+Ball Physics Effect
+Player/Enemy Effect
+Biomes
+Clear Day
+Bright, sharp shadows, blue sky
+No modifier (baseline)
+No modifier
+All (default)
+Overcast
+Flat gray sky, diffused light
+Swing increased +30% (balls curve more in flight)
+Visibility slightly reduced
+Club League, State Trophy
+Light Rain
+Rain particles, wet sheen on pitch
+Skid +20%, bounce height -15%
+Movement -10%, wet outfield active
+Monsoon Stadium, State Trophy
+Heavy Rain
+Dense rain, reduced visibility, puddles form
+Extreme skid, random aquaplaning (ball changes direction on puddle)
+Movement -20%, hazard puddles spawn
+Monsoon Stadium (Boss Over)
+Dust Storm
+Orange-brown haze, particle swirl
+Balls affected by wind: drift left/right mid-flight
+Visibility reduced to 60%; enemy positions shown as silhouettes
+Desert Ground, National Cup
+Fog
+White mist, limited view distance
+No physics change
+Visibility reduced to 40%; ball trails become critical for tracking
+Foggy Maidans, Night Match
+Night + Floodlights
+Dark sky, harsh white lights, long shadows
+No physics change
+Shadow zones active; floodlight glare creates blind spots at field edges
+State Trophy+, Night Match
+Heatwave
+Shimmer/mirage effect on pitch
+Ball appears to wobble (visual deception, not physics)
+No movement penalty; stamina drain +20% (bowlers fatigue faster in bowling mode)
+Desert Ground
+
+Weather Progression Within a Match
+Weather can escalate during a match. This is biome-specific:
+Biome
+Weather Progression
+Monsoon Stadium
+Over 1–2: Overcast → Over 3–4: Light Rain → Over 5: Heavy Rain → Over 6 (Boss): Thunderstorm (lightning hazard zones)
+Desert Ground
+Over 1–3: Heatwave (visual only) → Over 4–5: Dust Storm → Over 6 (Boss): Sandstorm (wind actively pushes player)
+Foggy Maidans
+Over 1–2: Light Fog → Over 3–4: Dense Fog (30% visibility) → Over 5–6: Fog lifts for boss (dramatic reveal)
+
+Weather progression creates the same kind of escalating pressure as boss phase transitions, but applied to the entire field. The player feels the environment closing in around them as the match progresses, building tension toward the boss fight.
+
+G. Biome Deep Dives – All 6 Environments
+
+Each biome is a complete environment package: visual theme + pitch type + outfield condition + boundary type + weather + unique mechanic. Below is the full specification for all 6 launch biomes.
+
+Biome 1: The Gully (Gully Cricket – League 1)
+A narrow Indian street with makeshift stumps. Brick walls on both sides. Neighbors watching from balconies. Stray dogs occasionally run across. Laundry lines overhead. This is where every legend begins.
+Element
+Specification
+Pitch Type
+Flat Track (Road) – predictable bounce; lets new players learn timing
+Outfield
+Concrete with painted lines; Standard movement speed; narrow width (80% of normal field)
+Boundary Type
+WALL BOUNCE – but here’s the twist: the gully is narrow, so walls are CLOSE. Balls bounce back quickly.
+Unique Mechanic: Tight Spaces
+The playing field is narrower than all other biomes. Walls are close. This means ricochet is frequent but manageable because balls travel shorter distances. It’s a gentle introduction to wall-bounce mechanics.
+Weather
+Clear Day only (no weather complications in League 1)
+Crowd Throw-ins
+Spectators on balconies occasionally toss a chappal (sandal) onto the field. It’s a minor obstacle that blocks 1 ball. Purely comedic.
+Environmental Progression
+None. The Gully is static. A safe space to learn.
+Boss Arena Variant
+Walls move slightly inward during the boss fight, making the space even tighter. The boss (The Express) uses the walls for ricochet attacks.
+Visual Identity
+Warm sunset lighting, hand-painted building textures, Bollywood poster fragments on walls, auto-rickshaw parked at field edge
+
+Design Intent: The Gully teaches wall-bounce as the very first boundary mechanic. Because the field is narrow and walls are close, new players discover ricochet naturally—they can’t avoid it. But the Flat Track pitch and clear weather mean ball behavior is predictable. Only one system is complex (boundary), everything else is baseline. This follows the principle of introducing one new mechanic per biome.
+
+Biome 2: Club Ground (Club League – League 2)
+A proper cricket ground with basic stands, a scored outfield, and a pavilion. White sightscreen. Red ball. This is club cricket—organized but not glamorous.
+Element
+Specification
+Pitch Type
+Green Top (Fresh) – introduces ball swing and lateral movement
+Outfield
+Standard Grass; full-width field (100% play area); some Long Grass patches near boundary
+Boundary Type
+OPEN BOUNDARY – standard cricket. Balls that reach the boundary exit play. Fours and sixes clear balls.
+Unique Mechanic: Long Grass Traps
+Patches of long grass near the boundary create drag zones. Your hit balls slow down but gain a wider damage trail (AOE). Enemy balls also slow down in long grass, giving you more reaction time near edges.
+Weather
+Clear Day (default) / Overcast (variant) – Overcast adds +30% swing
+Night Variant
+Unlocked after clearing Club League once: Night Match with Shadow Patches hazard
+Environmental Progression
+Pitch transitions from Green Top to Deteriorating by Over 5 (cracks appear, swing reduces, bounce becomes variable)
+Boss Arena Variant
+The Mystic Spinner boss summons fog that covers the long grass patches, hiding the drag zones. Balls entering hidden zones behave unpredictably.
+Visual Identity
+English village green aesthetic; cloudy skies; white-clad players; church spire in background; pigeons scatter when you hit a six
+
+Design Intent: Club Ground introduces pitch behavior (swing on Green Top) while reverting to a familiar Open Boundary. The player now deals with a more complex ball flight path but simpler boundary rules. Long Grass patches introduce the concept of terrain affecting ball travel—a precursor to the heavier environmental mechanics in later biomes.
+
+Biome 3: Monsoon Stadium (State Trophy – League 3)
+A massive stadium during the rainy season. The pitch is damp. The outfield has puddles. Rain intensifies as the match progresses. Floodlights flicker. This is where the environment truly becomes an adversary.
+Element
+Specification
+Pitch Type
+Wet / Damp – ball skids through low; reduced bounce; traditional spin is neutralized
+Outfield
+Wet Outfield (global -10% movement) + Puddle Hazards that shift positions each over
+Boundary Type
+ABSORBING BOUNDARY – balls reaching the edge slow to a stop and become collectibles (HP heals) or mines (enemy balls)
+Unique Mechanic: Puddle Splash
+When any ball (player’s or enemy’s) passes through a puddle, it creates a 360° splash that deals minor AOE damage in a radius. Player can deliberately aim shots through puddles for bonus splash damage. Enemy balls in puddles also splash—puddle positions are tactical territory.
+Weather Progression
+Overcast (Over 1–2) → Light Rain (Over 3–4) → Heavy Rain (Over 5) → Thunderstorm with lightning (Over 6/Boss)
+Lightning Mechanic
+During Boss Over: lightning strikes a random zone every 4 seconds. 1-second warning (white flash on ground). Deals heavy damage to player OR enemies caught in it. Can be used strategically—lure the boss into a lightning zone.
+Environmental Progression
+Puddles grow larger each over. By Over 5, ~40% of the outfield is puddle. The boundary mines accumulate if not cleared.
+Boss Arena Variant
+Storm Pacer boss controls the rain: can direct downpours to specific zones, creating instant flood pools. Boss is immune to puddle damage.
+Visual Identity
+Dark green pitch, steel-gray sky, rain streaks, yellow floodlights reflecting off wet surfaces, sponsor hoardings dripping water
+
+Design Intent: Monsoon Stadium is the complexity leap. Three environmental systems stack: wet pitch (ball physics), puddles (spatial hazard), and absorbing boundary (edge risk-reward). The weather progression means the environment itself escalates in parallel with the enemy difficulty—by the boss over, the player is fighting both the Storm Pacer and a thunderstorm. This is where the game transitions from “cricket with power-ups” to “environmental action roguelite.”
+
+Biome 4: Desert Ground (National Cup – League 4)
+A sun-blasted cricket ground in a desert setting. Cracked earth, shimmering heat haze, and sand that drifts across the pitch. The air itself is an obstacle.
+Element
+Specification
+Pitch Type
+Dusty Turner – extreme spin; balls deviate up to 45° after bounce
+Outfield
+Sandy Patches (faster player movement, slower ball travel) + Scorched Earth zones (impact burns)
+Boundary Type
+WALL BOUNCE – but the walls are uneven (curved desert rock formations), creating unpredictable ricochet angles
+Unique Mechanic: Mirage Deception
+Heatwave creates visual mirages: some enemy bowlers appear to be in one position but are actually 1–2 character widths to the side. Hit the mirage = your ball passes through harmlessly. Players must read subtle cues (shadow position, dust trail) to identify real vs mirage enemies.
+Weather Progression
+Heatwave (visual shimmer, Over 1–3) → Dust Storm (wind drift, Over 4–5) → Sandstorm (active push + reduced visibility, Over 6/Boss)
+Wind Mechanic
+During Dust Storm: balls are affected by wind. A visible wind direction indicator shows which way balls will drift. Both player and enemy balls are affected. Players must compensate aim.
+Environmental Progression
+Sandy patches expand; by Over 5, the field is 60% sand. Scorched Earth zones from sixes persist and accumulate. The field becomes a minefield of burn zones.
+Boss Arena Variant
+The Sledger boss uses sandstorm as cover, appearing and disappearing. The wind mechanic intensifies, making aiming extremely difficult.
+Visual Identity
+Golden-orange palette, distant sand dunes, bedouin tent pavilion, vultures circling, cracked red-earth pitch
+
+Biome 5: The Colosseum (World Cup – League 5)
+A futuristic mega-stadium with holographic displays, laser boundary lines, and a 100,000-strong crowd. This is the pinnacle—everything is dialed up. Every environmental system from previous biomes can appear here.
+Element
+Specification
+Pitch Type
+RANDOM – rotates each over (could be any of the 6 pitch types). Announced 3 seconds before each over starts.
+Outfield
+Standard Grass baseline, but hazard zones from ALL previous biomes can spawn (puddles, sand, frost, scorched earth)
+Boundary Type
+PORTAL BOUNDARY – 2–4 portal pairs; positions change each over. Player must learn the new portal map every over.
+Unique Mechanic: Crowd Power
+The holographic crowd display shows a “Crowd Meter.” Big shots and chains fill the meter. When full, the crowd triggers a “Crowd Surge”: all balls on screen freeze for 2 seconds, giving the player a free repositioning window. The crowd is an active ally—entertain them and they help you.
+Weather
+No natural weather. Instead, holographic weather effects are controlled by the boss. The Don can “summon” any weather condition as an attack.
+Environmental Progression
+Each over introduces a new environmental hazard not seen before in that match. By Over 6, all systems are active simultaneously.
+Boss Arena Variant
+The Don (final boss) activates all boundary types in sequence: Over 6 starts with Open, phase 2 switches to Wall Bounce, phase 3 activates Portals. The player must adapt in real-time.
+Visual Identity
+Teal and gold color scheme, floating holographic scoreboard, laser boundary lines, fireworks on sixes, cyberpunk-cricket fusion
+
+Biome 6: The Infinite Pitch (Legends – Endless Mode)
+An abstract, procedurally-generated space where the rules of cricket and physics bend. The field shifts. Boundaries rearrange. The pitch is alive.
+Element
+Specification
+Pitch Type
+Procedurally generated: combines elements from all pitch types. Cracks appear in random positions. Damp patches neighbor dusty zones. The pitch is incoherent—deliberately chaotic.
+Outfield
+Tiles of different biome outfields assembled in a patchwork. A sandy zone next to an icy zone next to long grass. Each match is unique.
+Boundary Type
+DYNAMIC – the boundary type changes every 2 overs (cycles through all 4 types). The transition is animated: walls rise, portals open, the edge absorbs then releases.
+Unique Mechanic: Field Shift
+Every 3 overs, the entire field layout rotates 90°. Hazard zones move. Portal positions swap. The player’s spatial memory is constantly challenged.
+Unique Mechanic: Mutators
+Each over in Legends mode applies a random Mutator: e.g., “All balls bounce twice,” “Boundary is 20% closer,” “Pitch is inverted (batsman at top, bowlers at bottom).”
+Environmental Progression
+Infinite. Difficulty scales every 6 overs. After 18 overs (3 full rotations), the field begins to shrink (boundary closes in). After 30 overs, it’s a tiny arena of pure chaos.
+Visual Identity
+Surreal: floating platforms, impossible geometry, galaxy skybox, neon boundary lines, cricket pitch floating in space. The aesthetic communicates “you are beyond normal cricket now.”
+
+Design Intent: The Infinite Pitch is the ultimate expression of the environment system. It uses every mechanic the player has learned and recombines them procedurally. The shrinking field mechanic creates a natural difficulty curve within each run (borrowed from battle royale design). Leaderboard ranking is based on overs survived.
+
+H. Environment × Skill Synergies
+
+The most satisfying moments in Wicket Warriors should come from the intersection of the player’s chosen skills and the current environment. These are designed synergies—situations where a specific skill becomes dramatically more powerful (or less useful) based on the biome.
+Skill
+Environment
+Synergy Effect
+Chain Drive (bounce to 2 enemies)
+Wall Bounce boundary
+Balls that ricochet off walls can chain MID-BOUNCE, effectively tripling coverage
+Fireball Edge (DOT fire)
+Sandy Patches (Desert)
+Fire spreads across sand: the Scorched Earth zone is 3x larger
+Fireball Edge (DOT fire)
+Wet Outfield (Monsoon)
+Fire is extinguished by water: DOT duration halved. Skill is WEAKER here.
+Tsunami Pull (pushback wave)
+Absorbing Boundary
+Enemies pushed into boundary get stuck (absorbed) for 3 seconds—free hits
+Maiden Over (+2x damage if no damage taken)
+Fog weather
+High risk: fog makes dodging harder, but the reward is massive. Favors skilled players.
+Spirit of Cricket (revive on death)
+Lightning weather
+On revive, triggers a lightning bolt on ALL enemies. Environmental synergy with death mechanic.
+Quick Singles (+15% speed)
+Ice / Frost outfield
+Partially counters ice sliding; player retains more control. Essential pick for frost biomes.
+Six Storm (AOE rain of balls)
+Portal Boundary
+Each ball in the storm can enter portals, creating unpredictable carpet-bomb coverage
+Reverse Sweep Shield
+Wall Bounce boundary
+Shield also deflects ricochet balls, creating a safe haven near walls
+Duckworth-Lewis (time slow at low HP)
+Deteriorating Pitch
+Time slow also “freezes” pitch deterioration for its duration; pitch condition stabilizes temporarily
+
+These synergies are discoverable, not tutorialized. Players who experiment across biomes will discover that their build choices matter differently in each environment. This is the “horizontal progression” that keeps the game fresh beyond power scaling—you’re not just getting stronger, you’re getting smarter about when to use what.
+
+I. Environmental Communication – UI & UX
+
+Complex environments only work if the player can read them instantly. Every environmental mechanic has a clear communication layer:
+Mechanic
+Visual Communication
+Audio Communication
+Pitch condition
+Color-coded pitch strip: green=seam, brown=dry, dark=wet
+Distinct ball-bounce SFX per pitch type
+Boundary type
+Animated boundary line: solid=wall, dotted=open, pulsing=absorb, spiral=portal
+Ricochet has a “ping” sound; absorb has a “squelch”; portal has a “whoosh”
+Hazard zones
+Colored overlays: red=damage, blue=puddle, orange=sand, white=ice
+Proximity hum that gets louder as player approaches
+Weather
+Full-screen particle effects + lighting change
+Ambient audio: rain, wind, thunder, crowd adjusts volume with rain
+Boundary bounce direction
+Arrow preview: when ball approaches wall, a ghost-arrow shows predicted bounce angle
+Rising pitch “whee” sound as ball approaches wall
+Portal connections
+Matching colored rings on portal pairs (red→red, blue→blue)
+Each portal pair has a unique chime tone
+Pitch deterioration
+Cracks visibly spread between overs (animated transition)
+Cracking SFX plays between overs; dust puff on next bounce
+
+Pre-Match Environment Briefing
+Before each match, a 3-second “Pitch Report” screen shows the player:
+	•	Venue Name & Visual: “Monsoon Stadium – State Trophy” with a thumbnail image
+	•	Pitch Condition: Icon + text (“Wet/Damp – Low bounce, skid through”)
+	•	Boundary Type: Icon + text (“Absorbing – Balls stick at edges”)
+	•	Weather Forecast: Starting weather + progression (“Overcast → Rain → Storm”)
+	•	Recommended Skill Tags: Subtle hints like “Speed skills are weaker here” or “Chain skills excel here”
+
+This screen respects the player’s time (3 seconds, auto-dismiss with tap) while giving strategic information that makes hero and gear selection meaningful. Over time, experienced players will have preferred heroes for specific biomes—exactly the kind of depth that drives long-term engagement.
+
+
+End of Environment Systems Addendum – Version 1.1
+Wicket Warriors  •  The Ground Fights Back.
